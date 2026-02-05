@@ -22,6 +22,11 @@ jobs:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
 
+      # Create a short SHA tag for the Docker image
+      - name: Create short SHA tags
+        id: vars
+        run: echo "SHORT_SHA=$(echo ${GITHUB_SHA} | cut -c1-7)" >> $GITHUB_ENV
+
       # Build and push Docker image using Docker Build Action
       - name: Build and push docker image
         uses: docker/build-push-action@v5
@@ -30,4 +35,4 @@ jobs:
           push: true
           tags: |
             ${{ secrets.DOCKER_USERNAME }}/express-server:latest 
-            ${{ secrets.DOCKER_USERNAME }}/express-server:${{ github.sha }}
+            ${{ secrets.DOCKER_USERNAME }}/express-server:${{ steps.vars.outputs.SHORT_SHA }}
