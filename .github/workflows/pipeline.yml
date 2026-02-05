@@ -18,7 +18,7 @@ jobs:
         # Create a short SHA tag for the Docker image
       - name: Create short SHA tags
         id: vars
-        run: echo "SHORT_SHA=$(echo ${GITHUB_SHA} | cut -c1-7)" >> $GITHUB_ENV
+        run: echo "SHORT_SHA=$(echo ${{ github.sha }} | cut -c1-7)" >> $GITHUB_ENV
 
       # Login to Docker Hub using Docker Login Action
       - name: Login to docker hub
