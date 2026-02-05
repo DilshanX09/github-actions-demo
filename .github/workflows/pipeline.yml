@@ -15,11 +15,6 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@v4
 
-        # Create a short SHA tag for the Docker image
-      - name: Create short SHA tags
-        id: vars
-        run: echo "SHORT_SHA=$(echo ${{ github.sha }} | cut -c1-7)" >> $GITHUB_ENV
-
       # Login to Docker Hub using Docker Login Action
       - name: Login to docker hub
         uses: docker/login-action@v3
@@ -35,4 +30,4 @@ jobs:
           push: true
           tags: |
             ${{ secrets.DOCKER_USERNAME }}/express-server:latest 
-            ${{ secrets.DOCKER_USERNAME }}/express-server:${{ steps.vars.outputs.SHORT_SHA }}
+            ${{ secrets.DOCKER_USERNAME }}/express-server:${{ github.sha }}
